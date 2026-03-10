@@ -6,7 +6,7 @@ export const blogPosts = [
         title: "Unmasking the Invisible: Approaching Zero-Day Threats in SDNs",
         excerpt: "Software-Defined Networks (SDNs) offer incredible flexibility, but centralization brings unique vulnerabilities. Here is a look at identifying unknown threats.",
         date: "March 2, 2026",
-        readTime: 6,
+        readTime: 1,
         category: "Cybersecurity Research",
         content: [
             { type: "p", text: "Software-Defined Networking (SDN) has revolutionized network architecture by decoupling the control plane from the data plane. While this centralization offers unprecedented agility and programmability, it introduces a critical single point of failure: the SDN controller." },
@@ -23,7 +23,7 @@ export const blogPosts = [
         title: "Rapid Mobile Backends: Why Supabase is a Game Changer for React Native",
         excerpt: "Building a complex food delivery platform requires a rock-solid backend. Here is a look at how integrating Supabase Edge Functions streamlined development.",
         date: "February 18, 2026",
-        readTime: 5,
+        readTime: 1,
         category: "Full-Stack Development",
         content: [
             { type: "p", text: "When tasked with building majlisGo, a dual-app food delivery platform for university students during Ramadan, time was of the essence. We needed separate applications for administrators and clients, dynamic routing, and a highly secure backend. Setting up a traditional Node.js/Express server from scratch would have consumed weeks. Enter Supabase." },
@@ -39,7 +39,7 @@ export const blogPosts = [
         title: "The Power of Local Caching: Speeding Up University Labs",
         excerpt: "External bandwidth bottlenecks can bring development environments to a crawl. I break down my approach to implementing a Dockerized caching proxy server.",
         date: "January 14, 2026",
-        readTime: 4,
+        readTime: 1,
         category: "Network Infrastructure",
         content: [
             { type: "p", text: "During university lab sessions, a common bottleneck emerges: bandwidth. When forty students simultaneously run an 'npm install', 'apt-get update', or 'pip install', external bandwidth is saturated, and productivity grinds to a halt. Recognizing this inefficiency, I set out to build a centralized caching proxy server." },
@@ -52,19 +52,19 @@ export const blogPosts = [
         ]
     },
     {
-        id: "cinematic-ui-design",
-        title: "Designing for the Screen: Visual Identity Meets Cinematic Drama",
-        excerpt: "Great UI isn't just about functional grids; it's about storytelling. Exploring the intersection of graphic design and the bold aesthetics of Tamil cinema.",
+        id: "mastering-color-typography-ui",
+        title: "Mastering Visual Hierarchy: The Role of Color and Typography in UI Design",
+        excerpt: "Great UI design goes beyond functional grids. In this post, I explore how strategic color choices and typography can drastically improve user experience and interface accessibility.",
         date: "December 28, 2025",
-        readTime: 5,
+        readTime: 1,
         category: "UI/UX & Graphic Design",
         content: [
-            { type: "p", text: "Before writing code, I was drawn to the visual arts. Serving as a Graphic Designer for the Gavel Club and the Public Visibility Team Lead for the IEEE Student Branch taught me that communication is fundamentally visual. But my biggest design inspiration doesn't come from standard corporate templates—it comes from the cinematic drama of modern Tamil cinema." },
-            { type: "h3", text: "Color Grading & Contrast" },
-            { type: "p", text: "If you look at modern movie posters, they masterfully use high contrast and deliberate color palettes to evoke emotion. Deep blacks contrasted with vivid reds or neon blues guide the viewer's eye exactly where the director wants it. I apply this exact principle to UI/UX design. By utilizing dark modes with stark, high-contrast accent colors, I can guide users through an application logically and emotionally." },
-            { type: "h3", text: "Typography as a Hero Element" },
-            { type: "p", text: "In cinematic title design, typography isn't just a vessel for words; it is a structural element of the artwork. When designing promotional materials or landing pages, I treat headers as Hero Elements. Bold, tightly kerned typography anchors a webpage, providing hierarchy and establishing a brand's voice instantly." },
-            { type: "p", text: "Whether I am designing a web app in Figma or a promotional flyer in Adobe Illustrator, I always ask myself: 'Does this tell a story? Does it grab attention like a movie poster?' Bridging the gap between rigid software engineering and fluid artistic expression is what makes building digital experiences so incredibly rewarding." }
+            { type: "p", text: "In my experience spanning graphic design for university clubs to full-stack application development, I've found that effective communication is fundamentally visual. The difference between a functional interface and an intuitive one often comes down to two foundational pillars: color theory and typography." },
+            { type: "h3", text: "Strategic Color Grading and Contrast" },
+            { type: "p", text: "Color in UI design is not just about aesthetics; it is a functional tool used to guide user attention and convey system state. Implementing a deliberate color palette with high contrast ensures that primary calls-to-action (CTAs) stand out naturally. For instance, pairing a clean dark mode interface with stark, high-contrast accent colors helps direct the user's eye logically without cluttering the screen with unnecessary borders or visual noise." },
+            { type: "h3", text: "Typography as a Structural Element" },
+            { type: "p", text: "Typography is the backbone of digital communication. It is critical to establish a clear typographic hierarchy using varying weights, sizes, and spacing. Treating headers as 'Hero Elements' with bold, well-kerned fonts can anchor a webpage, while highly legible sans-serif typefaces for body copy ensure accessibility across different screen sizes." },
+            { type: "p", text: "Whether prototyping in Figma or writing CSS in a React component, approaching color and typography with a systematic mindset bridges the gap between purely functional software and an engaging, accessible user experience." }
         ]
     }
 ];

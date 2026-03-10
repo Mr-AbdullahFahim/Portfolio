@@ -4,9 +4,13 @@ import Link from "next/link";
 import { blogPosts } from "../data";
 import { notFound } from "next/navigation";
 
-export default function BlogPost({ params }) {
-    // Find the specific blog post based on the URL parameter
-    const post = blogPosts.find(p => p.id === params.id);
+// 1. Add 'async' to the function definition
+export default async function BlogPost({ params }) {
+    // 2. Await the params Promise to unwrap it
+    const resolvedParams = await params;
+    
+    // 3. Now you can safely use resolvedParams.id
+    const post = blogPosts.find(p => p.id === resolvedParams.id);
 
     // If the user types a random URL, show a 404 page
     if (!post) {
