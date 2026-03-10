@@ -15,10 +15,12 @@ export default function Home() {
       }
   }
   const [isopen,setisopen]=useState(false);
+  
   return (
     <div className="grid">
       <Navbar open={setisopen}/>
       <Sidenav open={isopen}/>
+      
       <section id="heroSection" className="grid lg:grid-cols-5 w-full h-lvh overflow-hidden -mt-16 pt-16">
         <div className="grid lg:justify-self-end justify-self-center items-center lg:col-span-3 ">
           <div className="ml-4">
@@ -39,87 +41,174 @@ export default function Home() {
           <img src="Abdullah.png" alt="profile picture" className="w-[420px]"/>
         </div>
       </section>
+
       <section id="Portfolio" className="lg:h-screen mx-auto pt-20 uppercase">
         <Sectiontitle coloredtitle="Portfolio" title="of work"/>
         <div className="grid lg:grid-cols-2 mx-auto pt-20 lg:gap-20 gap-10">
-          <ButtonCard url="./web button.png" alt="Web portfolio Button Icon" title="Web Development Projects" path="webportfolio"/>
+          <ButtonCard url="./web button.png" alt="Web portfolio Button Icon" title="Projects & Course work" path="webportfolio"/>
           <ButtonCard url="./design button.png" alt="Design portfolio Button Icon" title="Graphic Design Works" path="designportfolio"/>
         </div>
       </section>
-      <section id="Experience" className="h-screen mx-auto gap-10 pt-20 w-full mb-40">
+
+      <section id="Experience" className="mx-auto gap-10 pt-20 w-full mb-40 px-4 md:px-0">
         <Sectiontitle coloredtitle="Experience" title="in Related Fields"/>
-        <div className="md:grid grid-cols-[repeat(15,minmax(0,1fr))] w-full pt-16 hidden">
-          <div className="col-span-7 place-items-end">
-            <div className="text-right">
+        
+        {/* DESKTOP TIMELINE */}
+        <div className="relative max-w-5xl mx-auto w-full pt-16 hidden md:block">
+          
+          {/* Item 1 - Left */}
+          <div className="flex items-start w-full pb-16 relative z-10 group">
+            <div className="w-1/2 text-right pr-8">
+              <h3 className="font-semibold text-lg -mb-1">Software Developer Intern</h3>
+              <h4 className="font-medium text-base -mb-1">Woocurs</h4>
+              <p className="font-thin text-gray-600">Jan 2025 - Jul 2025</p>
+            </div>
+            {/* The Dot */}
+            <div className="absolute left-1/2 transform -translate-x-1/2 mt-1.5 h-3 w-3 rounded-full bg-slate-400 z-10"></div>
+            {/* The Line (hides on the last item) */}
+            <div className="absolute left-1/2 transform -translate-x-1/2 top-3 -bottom-3 w-[2px] bg-gray-500 -z-10 group-last:hidden"></div>
+            <div className="w-1/2 pl-8"></div>
+          </div>
+
+          {/* Item 2 - Right */}
+          <div className="flex items-start w-full pb-16 relative z-10 group">
+            <div className="w-1/2 pr-8"></div>
+            <div className="absolute left-1/2 transform -translate-x-1/2 mt-1.5 h-3 w-3 rounded-full bg-slate-400 z-10"></div>
+            <div className="absolute left-1/2 transform -translate-x-1/2 top-3 -bottom-3 w-[2px] bg-gray-500 -z-10 group-last:hidden"></div>
+            <div className="w-1/2 text-left pl-8">
+              <h3 className="font-semibold text-lg -mb-1">Practical Assistant - IoT</h3>
+              <h4 className="font-medium text-base -mb-1">University of Jaffna</h4>
+              <p className="font-thin text-gray-600">Feb 2025 - Apr 2025</p>
+            </div>
+          </div>
+
+          {/* Item 3 - Left */}
+          <div className="flex items-start w-full pb-16 relative z-10 group">
+            <div className="w-1/2 text-right pr-8">
               <h3 className="font-semibold text-lg -mb-1">Media Coordinator</h3>
               <h4 className="font-medium text-base -mb-1">IEEE Sri Lanka Section SIGHT - NENASA</h4>
-              <p className="font-thin text-gray-600 text-">Apr 2024 - Present</p>
+              <p className="font-thin text-gray-600">Apr 2024 - Present</p>
             </div>
-            <div className="h-60"></div>
-            <div className="text-right">
-              <h3 className="font-semibold text-lg -mb-1">Public Visibility Team Member</h3>
-              <h4 className="font-medium text-base -mb-1">IEEE Student Branch University of Jaffna</h4>
-              <p className="font-thin text-gray-600 text-">Jan 2023 - Feb 2024</p>
-            </div>
+            <div className="absolute left-1/2 transform -translate-x-1/2 mt-1.5 h-3 w-3 rounded-full bg-slate-400 z-10"></div>
+            <div className="absolute left-1/2 transform -translate-x-1/2 top-3 -bottom-3 w-[2px] bg-gray-500 -z-10 group-last:hidden"></div>
+            <div className="w-1/2 pl-8"></div>
           </div>
-          <div className="grid col-span-1 place-items-center">
-            <div className="h-3 w-3 rounded-full bg-slate-400 relative translate-y-3"></div>
-            <div className="h-3 w-3 rounded-full bg-slate-400 translate-y-40 relative"></div>
-            <div className="h-[475px] w-[2px] bg-gray-500"></div>
-            <div className="h-3 w-3 rounded-full bg-slate-400 -translate-y-40 relative"></div>
-            <div className="h-3 w-3 rounded-full bg-slate-400 relative -translate-y-3"></div>
-          </div>
-          <div className="col-span-7 place-items-start">
-            <div className="h-36"></div>
-            <div className="text-left">
+
+          {/* Item 4 - Right */}
+          <div className="flex items-start w-full pb-16 relative z-10 group">
+            <div className="w-1/2 pr-8"></div>
+            <div className="absolute left-1/2 transform -translate-x-1/2 mt-1.5 h-3 w-3 rounded-full bg-slate-400 z-10"></div>
+            <div className="absolute left-1/2 transform -translate-x-1/2 top-3 -bottom-3 w-[2px] bg-gray-500 -z-10 group-last:hidden"></div>
+            <div className="w-1/2 text-left pl-8">
               <h3 className="font-semibold text-lg -mb-1">Public Visibility Team Lead</h3>
               <h4 className="font-medium text-base -mb-1">IEEE Student Branch University of Jaffna</h4>
-              <p className="font-thin text-gray-600 text-">Feb 2024 - Present</p>
+              <p className="font-thin text-gray-600">Feb 2024 - Present</p>
             </div>
-            <div className="h-60"></div>
-            <div className="text-left">
+          </div>
+
+          {/* Item 5 - Left */}
+          <div className="flex items-start w-full pb-16 relative z-10 group">
+            <div className="w-1/2 text-right pr-8">
+              <h3 className="font-semibold text-lg -mb-1">Public Visibility Team Member</h3>
+              <h4 className="font-medium text-base -mb-1">IEEE Student Branch University of Jaffna</h4>
+              <p className="font-thin text-gray-600">Jan 2023 - Feb 2024</p>
+            </div>
+            <div className="absolute left-1/2 transform -translate-x-1/2 mt-1.5 h-3 w-3 rounded-full bg-slate-400 z-10"></div>
+            <div className="absolute left-1/2 transform -translate-x-1/2 top-3 -bottom-3 w-[2px] bg-gray-500 -z-10 group-last:hidden"></div>
+            <div className="w-1/2 pl-8"></div>
+          </div>
+
+          {/* Item 6 - Right (Last item, line is hidden automatically) */}
+          <div className="flex items-start w-full relative z-10 group">
+            <div className="w-1/2 pr-8"></div>
+            <div className="absolute left-1/2 transform -translate-x-1/2 mt-1.5 h-3 w-3 rounded-full bg-slate-400 z-10"></div>
+            <div className="absolute left-1/2 transform -translate-x-1/2 top-3 -bottom-3 w-[2px] bg-gray-500 -z-10 group-last:hidden"></div>
+            <div className="w-1/2 text-left pl-8">
               <h3 className="font-semibold text-lg -mb-1">Graphic Designer</h3>
               <h4 className="font-medium text-base -mb-1">Gavel Club University of Jaffna</h4>
-              <p className="font-thin text-gray-600 text-">Jan 2023 - Apr 2024</p>
+              <p className="font-thin text-gray-600">Jan 2023 - Apr 2024</p>
             </div>
           </div>
         </div>
-        <div className="grid grid-cols-[repeat(6,minmax(0,1fr))] w-full pt-16 md:hidden -ml-2">
-          <div className="grid col-span-1 place-items-center">
-            <div className="h-3 w-3 rounded-full bg-slate-400 relative translate-y-3"></div>
-            <div className="h-3 w-3 rounded-full bg-slate-400 translate-y-40 relative"></div>
-            <div className="h-[475px] w-[2px] bg-gray-500"></div>
-            <div className="h-3 w-3 rounded-full bg-slate-400 -translate-y-40 relative"></div>
-            <div className="h-3 w-3 rounded-full bg-slate-400 relative -translate-y-3"></div>
+
+        {/* MOBILE TIMELINE */}
+        <div className="relative w-full pt-16 md:hidden max-w-sm mx-auto">
+          
+          {/* Item 1 */}
+          <div className="relative flex items-start pb-12 group">
+            {/* The Dot */}
+            <div className="absolute left-4 transform -translate-x-1/2 mt-1.5 h-3 w-3 rounded-full bg-slate-400 z-10"></div>
+            {/* The Line (hides on the last item) */}
+            <div className="absolute left-4 transform -translate-x-1/2 top-3 -bottom-3 w-[2px] bg-gray-500 z-0 group-last:hidden"></div>
+            <div className="pl-10 text-left w-full">
+              <h3 className="font-semibold text-lg -mb-1">Software Developer Intern</h3>
+              <h4 className="font-medium text-sm -mb-1">Woocurs</h4>
+              <p className="font-thin text-gray-600">Jan 2025 - Jul 2025</p>
+            </div>
           </div>
-          <div className="col-span-5">
-            <div className="text-left mb-20">
+
+          {/* Item 2 */}
+          <div className="relative flex items-start pb-12 group">
+            <div className="absolute left-4 transform -translate-x-1/2 mt-1.5 h-3 w-3 rounded-full bg-slate-400 z-10"></div>
+            <div className="absolute left-4 transform -translate-x-1/2 top-3 -bottom-3 w-[2px] bg-gray-500 z-0 group-last:hidden"></div>
+            <div className="pl-10 text-left w-full">
+              <h3 className="font-semibold text-lg -mb-1">Practical Assistant - IoT</h3>
+              <h4 className="font-medium text-sm -mb-1">University of Jaffna</h4>
+              <p className="font-thin text-gray-600">Feb 2025 - Apr 2025</p>
+            </div>
+          </div>
+
+          {/* Item 3 */}
+          <div className="relative flex items-start pb-12 group">
+            <div className="absolute left-4 transform -translate-x-1/2 mt-1.5 h-3 w-3 rounded-full bg-slate-400 z-10"></div>
+            <div className="absolute left-4 transform -translate-x-1/2 top-3 -bottom-3 w-[2px] bg-gray-500 z-0 group-last:hidden"></div>
+            <div className="pl-10 text-left w-full">
               <h3 className="font-semibold text-lg -mb-1">Media Coordinator</h3>
               <h4 className="font-medium text-sm -mb-1">IEEE Sri Lanka Section SIGHT - NENASA</h4>
-              <p className="font-thin text-gray-600 text-">Apr 2024 - Present</p>
+              <p className="font-thin text-gray-600">Apr 2024 - Present</p>
             </div>
-            <div className="text-left mb-24">
+          </div>
+
+          {/* Item 4 */}
+          <div className="relative flex items-start pb-12 group">
+            <div className="absolute left-4 transform -translate-x-1/2 mt-1.5 h-3 w-3 rounded-full bg-slate-400 z-10"></div>
+            <div className="absolute left-4 transform -translate-x-1/2 top-3 -bottom-3 w-[2px] bg-gray-500 z-0 group-last:hidden"></div>
+            <div className="pl-10 text-left w-full">
               <h3 className="font-semibold text-lg -mb-1">Public Visibility Team Lead</h3>
               <h4 className="font-medium text-sm -mb-1">IEEE Student Branch University of Jaffna</h4>
-              <p className="font-thin text-gray-600 text-">Feb 2024 - Present</p>
+              <p className="font-thin text-gray-600">Feb 2024 - Present</p>
             </div>
-            <div className="text-left mb-20">
+          </div>
+
+          {/* Item 5 */}
+          <div className="relative flex items-start pb-12 group">
+            <div className="absolute left-4 transform -translate-x-1/2 mt-1.5 h-3 w-3 rounded-full bg-slate-400 z-10"></div>
+            <div className="absolute left-4 transform -translate-x-1/2 top-3 -bottom-3 w-[2px] bg-gray-500 z-0 group-last:hidden"></div>
+            <div className="pl-10 text-left w-full">
               <h3 className="font-semibold text-lg -mb-1">Public Visibility Team Member</h3>
               <h4 className="font-medium text-sm -mb-1">IEEE Student Branch University of Jaffna</h4>
-              <p className="font-thin text-gray-600 text-">Jan 2023 - Feb 2024</p>
+              <p className="font-thin text-gray-600">Jan 2023 - Feb 2024</p>
             </div>
-            <div className="text-left">
+          </div>
+
+          {/* Item 6 (Last item, line is hidden automatically) */}
+          <div className="relative flex items-start group">
+            <div className="absolute left-4 transform -translate-x-1/2 mt-1.5 h-3 w-3 rounded-full bg-slate-400 z-10"></div>
+            <div className="absolute left-4 transform -translate-x-1/2 top-3 -bottom-3 w-[2px] bg-gray-500 z-0 group-last:hidden"></div>
+            <div className="pl-10 text-left w-full">
               <h3 className="font-semibold text-lg -mb-1">Graphic Designer</h3>
               <h4 className="font-medium text-sm -mb-1">Gavel Club University of Jaffna</h4>
-              <p className="font-thin text-gray-600 text-">Jan 2023 - Apr 2024</p>
+              <p className="font-thin text-gray-600">Jan 2023 - Apr 2024</p>
             </div>
           </div>
         </div>
       </section>
+
       <section id="Contactus" className="pt-20">
         <Sectiontitle coloredtitle="Contact" title="Us" />
         <Contactus/>
       </section>
+      
       <hr className="m-0 h-px w-full border-0 bg-gradient-to-r from-neutral-200/0 via-slate-700 to-neutral-200/0" />
       <footer className="flex justify-center items-center py-4">
         <p className="text-gray-800 ">&copy; 2025 Abdullah Fahim. All rights reserved.</p>

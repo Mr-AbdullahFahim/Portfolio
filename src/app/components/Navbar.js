@@ -5,6 +5,7 @@ import { fas } from "@fortawesome/free-solid-svg-icons";
 import { far } from "@fortawesome/free-regular-svg-icons";
 import { library } from "@fortawesome/fontawesome-svg-core";
 import { fab } from "@fortawesome/free-brands-svg-icons";
+import Link from "next/link";
 
 library.add(fas, far, fab);
 
@@ -42,10 +43,13 @@ export default function Navbar({ open = () => {} }) {
                         <button onClick={() => navigate("Experience")}>Experience</button>
                     </div>
                     <div className="opacity-80 hover:opacity-100 text-sm">
+                        <Link href={"blog"}>Blogs</Link>
+                    </div>
+                    <div className="opacity-80 hover:opacity-100 text-sm">
                         <button onClick={() => navigate("Contactus")}>Contact Us</button>
                     </div>
                     <a
-                        href="./Abdullah-FullstackDevelopmentIntership.pdf"
+                        href="./Abdullah_CV.pdf"
                         download="AbdullahFahim_CV.pdf"
                         className="text-sm px-3 py-2 bg-[#F42A0F] rounded-lg text-white items-center flex gap-2 hover:brightness-90"
                     >
