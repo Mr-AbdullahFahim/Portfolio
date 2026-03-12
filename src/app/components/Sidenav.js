@@ -4,6 +4,7 @@ import { fas } from "@fortawesome/free-solid-svg-icons";
 import { far } from "@fortawesome/free-regular-svg-icons";
 import { library } from "@fortawesome/fontawesome-svg-core";
 import { fab } from "@fortawesome/free-brands-svg-icons";
+import Link from "next/link";
 
 library.add(fas, far, fab);
 
@@ -43,6 +44,9 @@ export default function Sidenav({ open }) {
                 <button className="bg-opacity-20 opacity-90 hover:bg-opacity-15 cursor-pointer rounded-md hover:opacity-100 text-sm py-2 bg-black font-medium" onClick={() => navigate("Experience")}>
                     <div>Experience</div>
                 </button>
+                <Link href={"blog"} className="bg-opacity-20 opacity-90 hover:bg-opacity-15 cursor-pointer rounded-md hover:opacity-100 text-sm py-2 bg-black font-medium">
+                    <div>Blogs</div>
+                </Link>
                 <button className="bg-opacity-20 opacity-90 hover:bg-opacity-15 cursor-pointer rounded-md hover:opacity-100 text-sm py-2 bg-black font-medium" onClick={() => navigate("Contactus")}>
                     <div>Contact Us</div>
                 </button>
