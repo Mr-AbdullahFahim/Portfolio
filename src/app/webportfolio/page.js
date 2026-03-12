@@ -35,28 +35,29 @@ export default function TechnicalPortfolio() {
                         title="Auction & League Management System - AuctixLab" 
                         description="Led a team to build a highly scalable sports league auction platform using ASP.NET Core & Angular. Features a real-time points-based bidding system, randomized category auctions, and SignalR integration to broadcast live bids." 
                         link="https://www.auctixlab.cloud"
-                        imageUrl="/projects/auctixlab.png"
+                        imageUrl="./auctixlab.jpg"
                     />
 
                     <PortfolioCard 
                         title="Food Delivery Platform - majlisGo" 
                         description="Developed dual mobile applications (admin and client) using React Native to facilitate university student food deliveries. Built a secure backend using Supabase Edge Functions, PostgreSQL, and JWT." 
                         link="https://www.mmuoj.org"
-                        imageUrl="/projects/majlisgo.png"
+                        imageUrl="./majlisgo.jpg"
                     />
 
                     <PortfolioCard 
                         title="Academic Timetable Viewer - DCS Times" 
                         description="Built a lightweight, open-source mobile app optimized strictly for fast and reliable viewing of the academic timetable using Ionic React. Automated data extraction from official department spreadsheets." 
                         link="https://github.com/Mr-AbdullahFahim/DCS-Times"
-                        imageUrl="/projects/dcstimes.png"
+                        imageUrl="./dcstimes.jpg"
                     />
 
+                    {/* Moved ToDo app here since it now uses a fallback icon instead of an image */}
                     <PortfolioCard 
                         title="ToDo Mobile Application" 
                         description="A cross-platform iOS and Android app featuring custom UI components and AI-powered task suggestions via OpenAI APIs. Developed a custom calendar component and implemented Async Storage." 
                         link="https://github.com/Mr-AbdullahFahim/todoApp.git"
-                        imageUrl="/projects/todoapp.png"
+                        fallbackIcon="list-check"
                     />
 
                     {/* Backend & Research Projects (Uses Fallback Icons) */}
