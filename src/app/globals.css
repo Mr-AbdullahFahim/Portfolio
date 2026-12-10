@@ -2,7 +2,266 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ------------------------------------------------------------------ */
+/*  Design tokens                                                      */
+/*  Charcoal greys with one muted sand accent. Brick red is used only  */
+/*  for the "anomaly" node and errors.                                 */
+/* ------------------------------------------------------------------ */
+:root {
+  --base: 20 20 20; /* #141414 charcoal */
+  --panel: 28 28 28; /* #1C1C1C */
+  --panel2: 38 38 38; /* #262626 */
+  --ink: 232 232 230;
+  --mute: 154 154 152;
+  --saffron: 201 178 138; /* #C9B28A */
+  --signal: 168 86 78; /* muted brick */
+  --ice: 154 163 173; /* soft grey-blue */
+  --line: 255 255 255;
+  --ok: 127 165 138; /* muted green */
+  color-scheme: dark;
+}
+
+/* Light theme. Dark stays the default; the switch in the dock sets data-theme. */
+:root[data-theme="light"] {
+  --base: 244 244 242;
+  --panel: 255 255 255;
+  --panel2: 232 232 229;
+  --ink: 28 28 28;
+  --mute: 104 104 102;
+  --saffron: 122 96 50;
+  --signal: 168 86 78;
+  --ice: 90 100 112;
+  --line: 20 20 20;
+  --ok: 70 120 85;
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 3rem;
+  background: rgb(var(--base));
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
-  background: #ededed;
-  font-family: Arial, Helvetica, sans-serif;
+  background: rgb(var(--base));
+  color: rgb(var(--ink));
+  font-family: "Instrument Sans Variable", system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: rgb(var(--saffron));
+  color: rgb(var(--base));
+}
+
+/* Slim scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--panel2)) transparent;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--panel2));
+  border-radius: 999px;
+  border: 2px solid rgb(var(--base));
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--saffron) / 0.6);
+}
+
+/* Visible keyboard focus everywhere */
+:where(:focus-visible) {
+  outline: 2px solid rgb(var(--saffron));
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Custom cursor: only when a fine pointer exists and JS opted in     */
+/* ------------------------------------------------------------------ */
+html.has-cursor,
+html.has-cursor a,
+html.has-cursor button,
+html.has-cursor [role="button"],
+html.has-cursor label,
+html.has-cursor summary {
+  cursor: none;
+}
+html.has-cursor input,
+html.has-cursor textarea {
+  cursor: text;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Reusable pieces                                                    */
+/* ------------------------------------------------------------------ */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 70;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+.hairline {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(var(--line) / 0.25),
+    transparent
+  );
+  height: 1px;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+.text-pretty {
+  text-wrap: pretty;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Soft spotlight that follows the pointer inside .spot elements.
+   --mx / --my are set from JS. */
+.spot {
+  position: relative;
+  isolation: isolate;
+}
+.spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgb(var(--saffron) / 0.13),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+.spot:hover::before {
+  opacity: 1;
+}
+
+/* Underline that draws in from the left on hover */
+.link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-draw:hover,
+.link-draw:focus-visible {
+  background-size: 100% 1px;
+}
+
+/* Honeypot field must stay invisible to people */
+.hp-field {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Long-form blog copy */
+.prose-post p {
+  margin: 0 0 1.4em;
+  color: rgb(var(--ink) / 0.82);
+  font-size: 1.0625rem;
+  line-height: 1.85;
+  max-width: 62ch;
+}
+.prose-post h3 {
+  margin: 2.4em 0 0.7em;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  font-weight: 600;
+  scroll-margin-top: 7rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Minimal-UI helpers                                                 */
+/* ------------------------------------------------------------------ */
+
+/* Rows in a list: hovering one gently dims its siblings. */
+.dim-list:hover > li:not(:hover),
+.dim-list:hover > a:not(:hover) {
+  opacity: 0.38;
+}
+.dim-list > li,
+.dim-list > a {
+  transition: opacity 0.35s ease;
+}
+
+/* Headline weight: one family, set a little heavier and tighter. */
+.head {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* Words in running text that do something on hover. */
+.hint {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: rgb(var(--ink));
+  cursor: pointer;
+  border-bottom: 1.5px dotted rgb(var(--ink) / 0.55);
+  transition: border-color 0.2s, color 0.2s;
+}
+.hint:hover,
+.hint[aria-expanded="true"] {
+  border-bottom-color: rgb(var(--saffron));
+  color: rgb(var(--saffron));
+}
+
+.prose-post ul {
+  margin: 0 0 1.4em;
+  padding-left: 1.25rem;
+  list-style: disc;
+  color: rgb(var(--ink) / 0.82);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  max-width: 62ch;
+}
+.prose-post li {
+  margin-bottom: 0.4em;
+}
+.prose-post li::marker {
+  color: rgb(var(--mute));
 }
