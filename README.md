@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Abdullah Fahim | Portfolio (v2)
 
-## Getting Started
+Next.js 16, React 19, Tailwind CSS 3, Framer Motion, react-three-fiber.
 
-First, run the development server:
+## Run it
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Keep your existing `public/` folder (the same file names are used):
+`Abdullah.png`, `auctixlab.jpg`, `majlisgo.jpg`,
+`dcstimes.jpg`, `Abdullah_CV.pdf`, `designs/*`. Missing images fall back to a styled placeholder.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Contact form needs `EMAIL_USER` and `EMAIL_PASS` in `.env.local` (unchanged from before).
+Optional: `NEXT_PUBLIC_SITE_URL=https://your-domain` for correct social-share metadata.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Where to edit things
 
-## Learn More
+- `src/data/site.js`: all text, links, experience, projects, skills, education, CV file.
+- `src/app/blog/data.js`: blog posts (unchanged format).
+- Colours: CSS variables at the top of `src/app/globals.css`.
 
-To learn more about Next.js, take a look at the following resources:
+## Features
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Dark charcoal theme with a muted sand accent, Anybody (variable width) and Instrument Sans fonts, self-hosted.
+- 3D network scene in the hero (SDN-inspired), pauses off-screen, simplified on phones, static for reduced motion.
+- Circular profile photo with hover magnifier lens and click-to-expand view.
+- Ctrl/Cmd + K command palette, custom cursor, page transitions, scroll progress, back-to-top.
+- Projects filter, design gallery lightbox (keyboard, zoom, download), blog search, filters, contents list, reading progress.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deployment note
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The contact form and design gallery use API routes, so they need a Node host (Vercel, etc.).
+GitHub Pages is static and cannot run them; the included workflow targets Pages.
