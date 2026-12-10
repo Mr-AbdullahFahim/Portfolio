@@ -110,7 +110,7 @@ export default function Contactus() {
   const { toast } = useToast();
   const formRef = useRef(null);
   const [data, setData] = useState(empty);
-  const [company, setCompany] = useState(""); // honeypot
+  const [honeypot, setHoneypot] = useState(""); // honeypot
   const [status, setStatus] = useState("idle"); // idle | sending | sent
 
   const onChange = (e) => setData((d) => ({ ...d, [e.target.name]: e.target.value }));
@@ -123,7 +123,7 @@ export default function Contactus() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, company }),
+        body: JSON.stringify({ ...data, hp_check: honeypot }),
       });
       if (res.ok) {
         setData(empty);
@@ -131,8 +131,9 @@ export default function Contactus() {
         toast("Email sent successfully!", "success", 5000);
         setTimeout(() => setStatus("idle"), 3200);
       } else {
+        const errData = await res.json().catch(() => ({}));
         setStatus("idle");
-        toast("Email failed to send.", "error", 5000);
+        toast(errData?.error || "Email failed to send.", "error", 5000);
       }
     } catch (err) {
       console.error("FAILED...", err);
@@ -164,9 +165,20 @@ export default function Contactus() {
 
       <form ref={formRef} onSubmit={send} className="mt-12">
         {/* bots fill this in; people never see it */}
-        <div className="hp-field" aria-hidden>
-          <label htmlFor="company">Company</label>
-          <input id="company" name="company" tabIndex={-1} autoComplete="off" value={company} onChange={(e) => setCompany(e.target.value)} />
+        <div className="hp-field" aria-hidden="true">
+          <label htmlFor="hp_check">Leave this field empty</label>
+          <input
+            id="hp_check"
+            name="hp_check"
+            tabIndex={-1}
+            autoComplete="off"
+            data-lpignore="true"
+            data-1p-ignore="true"
+            data-bwignore="true"
+            data-form-type="other"
+            value={honeypot}
+            onChange={(e) => setHoneypot(e.target.value)}
+          />
         </div>
 
         <div className="grid gap-1">

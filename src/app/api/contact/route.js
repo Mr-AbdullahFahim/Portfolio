@@ -31,10 +31,10 @@ export async function POST(request) {
     }
 
     const body = await request.json();
-    const { name, email, subject, description = "", company = "" } = body || {};
+    const { name, email, subject, description = "", hp_check = "" } = body || {};
 
     // Honeypot: real visitors never fill this in. Pretend it worked.
-    if (company) return NextResponse.json({ message: "Email sent successfully!" }, { status: 200 });
+    if (hp_check) return NextResponse.json({ message: "Email sent successfully!" }, { status: 200 });
 
     if (
       typeof name !== "string" || !name.trim() || name.length > 100 ||
