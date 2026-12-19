@@ -217,14 +217,28 @@ html.has-cursor textarea {
 /*  Minimal-UI helpers                                                 */
 /* ------------------------------------------------------------------ */
 
-/* Rows in a list: hovering one gently dims its siblings. */
-.dim-list:hover > li:not(:hover),
-.dim-list:hover > a:not(:hover) {
-  opacity: 0.38;
-}
+/* Rows in a list: with a mouse, hovering one gently dims its siblings.
+   Touch screens have no hover, so every row stays fully readable and a row
+   only gets a soft highlight while it is pressed. */
 .dim-list > li,
 .dim-list > a {
-  transition: opacity 0.35s ease;
+  transition: opacity 0.35s ease, background-color 0.2s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .dim-list:hover > li:not(:hover),
+  .dim-list:hover > a:not(:hover) {
+    opacity: 0.38;
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  .dim-list > li:active,
+  .dim-list > a:active {
+    background-color: rgb(var(--line) / 0.05);
+  }
+  /* Details that appear on hover are simply always visible on touch. */
+  .show-on-hover {
+    opacity: 1 !important;
+  }
 }
 
 /* Headline weight: one family, set a little heavier and tighter. */

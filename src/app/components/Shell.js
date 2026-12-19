@@ -8,6 +8,7 @@ import { ToastProvider } from "./ui/Toast";
 import ScrollProgress from "./ScrollProgress";
 import CustomCursor from "./CustomCursor";
 import Dock from "./Dock";
+import MobileNav from "./MobileNav";
 import TopBar from "./TopBar";
 import Footer from "./Footer";
 import CommandPalette from "./CommandPalette";
@@ -82,6 +83,7 @@ export default function Shell({ children }) {
           </main>
           <Footer />
           <Dock />
+          <MobileNav />
           <CommandPalette open={paletteOpen} onClose={closePalette} />
           <Preloader onLift={lift} />
         </ShellContext.Provider>

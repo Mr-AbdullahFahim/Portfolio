@@ -7,11 +7,12 @@ import { useShell } from "./ShellContext";
 import { useGoTo } from "@/lib/useGoTo";
 import { cv } from "@/data/site";
 import { useToast } from "./ui/Toast";
+import { useTheme } from "@/lib/useTheme";
 
 const SECTIONS = ["heroSection", "About", "Portfolio", "Experience", "Education", "Contactus"];
 const SECTION_TAB = { heroSection: "home", About: "about", Portfolio: "work", Experience: "experience", Education: "education", Contactus: "contact" };
 
-function useActive(pathname) {
+export function useActive(pathname) {
   const [active, setActive] = useState("home");
   useEffect(() => {
     if (pathname !== "/") return;
@@ -92,11 +93,10 @@ export default function Dock() {
   const active = useActive(pathname);
   const mouseX = useMotionValue(Infinity);
   const [fine, setFine] = useState(false);
-  const [theme, setTheme] = useState("dark");
+  const [theme, toggleTheme] = useTheme();
 
   useEffect(() => {
     setFine(window.matchMedia("(hover: hover) and (pointer: fine)").matches);
-    setTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
   }, []);
 
   const home = () => (pathname === "/" ? window.scrollTo({ top: 0, behavior: "smooth" }) : router.push("/"));
@@ -106,17 +106,6 @@ export default function Dock() {
     a.download = cv.downloadName;
     a.click();
     toast("Downloading CV", "success");
-  };
-
-  const toggleTheme = () => {
-    const next = theme === "dark" ? "light" : "dark";
-    setTheme(next);
-    if (next === "light") document.documentElement.dataset.theme = "light";
-    else delete document.documentElement.dataset.theme;
-    try {
-      localStorage.setItem("af-theme", next);
-    } catch {}
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", next === "light" ? "#f4f4f2" : "#141414");
   };
 
   const items = [
@@ -140,7 +129,7 @@ export default function Dock() {
       initial={{ y: 80, opacity: 0 }}
       animate={ready ? { y: 0, opacity: 1 } : { y: 80, opacity: 0 }}
       transition={{ type: "spring", stiffness: 220, damping: 24, delay: 0.5 }}
-      className="fixed inset-x-0 bottom-4 z-[55] flex justify-center px-3"
+      className="fixed inset-x-0 bottom-4 z-[55] hidden justify-center px-3 sm:flex"
     >
       <div
         onPointerMove={(e) => e.pointerType === "mouse" && mouseX.set(e.clientX)}

@@ -48,7 +48,7 @@ export const navLinks = [
 export const about = {
   paragraphs: [
     "Hi, I'm Abdullah Fahim from Kandy, Sri Lanka. I've just wrapped up my Computer Science studies and exams at the University of Jaffna, and while waiting for graduation, I spend my days building software and designing visuals that help brands stand out.",
-    "For me, engineering and design have always gone hand in hand. Over the past few years, I've built full-stack web and mobile apps, learned a lot through industry internships, helped students in university IoT labs, and led design and public visibility work for communities like IEEE and the Gavel Club. Right now, I'm working as a Software Developer Intern at OCTICK (PVT) LTD while building my own freelance projects at uicorner on the side. Beyond coding and brand design, I also have a strong research interest in Network and Cyber Security, especially in how we can detect unusual threats and keep modern networks safe. At the end of the day, I just love learning, solving real problems, and teaming up with people to build things that genuinely work well and look good doing it.",
+    "For me, engineering and design have always gone hand in hand. Over the past few years, I've built full-stack web and mobile apps, learned a lot through industry internships, helped students in university IoT labs, and led design and public visibility work for communities like IEEE and the Gavel Club. I recently completed Software Developer Internship at OCTICK (PVT) LTD, and I'm continuing to build my own freelance projects at uicorner. Beyond coding and brand design, I also have a strong research interest in Network and Cyber Security, especially in how we can detect unusual threats and keep modern networks safe. At the end of the day, I just love learning, solving real problems, and teaming up with people to build things that genuinely work well and look good doing it.",
   ],
   facts: [
     { label: "Based in", value: "Kandy, Sri Lanka", live: "time" },
@@ -81,16 +81,6 @@ export const portfolioPanels = [
 // Set `logo: "/exp/<file>.jpg"` on any entry to replace the 1:1 monogram fallback.
 export const experience = [
   {
-    role: "Software Developer Intern",
-    org: "OCTICK (PVT) LTD",
-    logo: "/exp/octick.jpg",
-    badge: "OC",
-    period: "Jul 2026 - Present",
-    start: "2026-07",
-    end: null,
-    icon: "code",
-  },
-  {
     role: "Freelancer - Indie Hacker",
     org: "uicorner . Self-employed",
     logo: "/exp/uicorner.jpg",
@@ -100,6 +90,16 @@ export const experience = [
     start: "2024-10",
     end: null,
     icon: "rocket",
+  },
+  {
+    role: "Software Developer Intern",
+    org: "OCTICK (PVT) LTD",
+    logo: "/exp/octick.jpg",
+    badge: "OC",
+    period: "Jul 2026 - Dec 2026",
+    start: "2026-07",
+    end: "2026-12",
+    icon: "code",
   },
   {
     role: "Software Developer Intern",
@@ -182,8 +182,8 @@ export const education = {
     // {
     //   title: "Software Developer Internship",
     //   place: "OCTICK (PVT) LTD",
-    //   period: "Jul 2026 - Present",
-    //   note: "Current Software Developer Intern (contract ending Dec 31, 2026).",
+    //   period: "Jul 2026 - Dec 2026",
+    //   note: "Completed Software Developer Internship (contract ended Dec 2026).",
     // },
     // {
     //   title: "Full-stack Development Internship",
