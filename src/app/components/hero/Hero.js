@@ -86,12 +86,12 @@ export default function Hero() {
           <Hint label="brand visuals">
             <HintLink href="/designportfolio" icon={<Icon name="penNib" className="w-4 text-mute" />}>Browse the work</HintLink>
           </Hint>{" "}
-          that help businesses get noticed. Right now I&rsquo;m a developer intern at{" "}
+          that help businesses get noticed. I recently finished a developer internship at{" "}
           <Hint label="OCTICK">
             <span className="block px-2 py-1 text-ink/90">Software Developer Intern</span>
-            <span className="block px-2 pb-1 text-xs text-mute">Jul 2026 &ndash; present</span>
+            <span className="block px-2 pb-1 text-xs text-mute">Jul 2026 &ndash; Dec 2026</span>
           </Hint>{" "}
-          and run my own freelance work as{" "}
+          and now run my own freelance work as{" "}
           <Hint label="uicorner">
             <HintLink href="https://www.uicorner.com" external>uicorner.com</HintLink>
           </Hint>

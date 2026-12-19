@@ -9,10 +9,10 @@ function Group({ label, items }) {
       <ul className="dim-list">
         {items.map((d) => (
           <li key={d.title} className="py-3.5">
-            <div className="flex items-baseline gap-3">
-              <p className="min-w-0 text-ink">{d.title}</p>
-              <span aria-hidden className="min-w-4 flex-1 translate-y-[-0.25em] self-end border-b-[1.5px] border-dotted border-line/30" />
-              <p className="shrink-0 text-sm text-mute">{d.period}</p>
+            <div className="flex flex-wrap items-baseline gap-x-3 sm:flex-nowrap">
+              <p className="min-w-0 text-ink max-sm:basis-full">{d.title}</p>
+              <span aria-hidden className="min-w-4 flex-1 translate-y-[-0.25em] self-end border-b-[1.5px] border-dotted border-line/30 max-sm:hidden" />
+              <p className="shrink-0 text-sm text-mute max-sm:basis-full max-sm:text-[0.8rem]">{d.period}</p>
             </div>
             <p className="text-sm text-mute">{d.place}</p>
             {d.note && <p className="mt-1.5 max-w-[48ch] text-sm text-mute/80">{d.note}</p>}
